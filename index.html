@@ -1,0 +1,389 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Ramzan Eid Mubarak ✨</title>
+    
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Deep night sky / festive background */
+            background: radial-gradient(circle at top right, #1b2735 0%, #090a0f 100%);
+            color: #fff;
+            overflow-x: hidden;
+            padding: 20px;
+            /* Bottom me ad ke liye space chhodi hai taaki content na chhupe */
+            padding-bottom: 70px; 
+        }
+
+        /* Glassmorphism Card Container */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            animation: slideIn 1s ease-out;
+            position: relative;
+        }
+
+        /* Audio Control Button */
+        .audio-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffd700;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .audio-controls:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Hero Image */
+        .hero-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Greeting Text */
+        .greeting {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-weight: 800;
+            /* Gold Gradient Text */
+            background: linear-gradient(45deg, #ffd700, #ff8c00, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        /* Input Field */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Outline Neon Button */
+        .outline-btn {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .outline-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+            z-index: -1;
+            transition: left 0.5s;
+        }
+
+        .outline-btn:hover::before {
+            left: 100%;
+        }
+
+        .outline-btn:hover {
+            box-shadow: 0 0 15px #ffd700, inset 0 0 10px #ffd700;
+            transform: translateY(-2px);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            border: none;
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Output Area */
+        .output-area {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            display: none; /* Hidden by default */
+        }
+
+        .output-area p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .highlight-name {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        /* Fixed Adsterra Ad Container (Sabse upar & Bottom) */
+        .ad-container-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85); /* Haldi dark background ad visible karne ke liye */
+            backdrop-filter: blur(10px);
+            padding: 5px 0;
+            z-index: 999999; /* Sabse upar wali layer */
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.6);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlow {
+            from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+            to { text-shadow: 0 0 25px rgba(255, 215, 0, 0.8), 0 0 35px rgba(255, 140, 0, 0.6); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+            display: block !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); } /* Fixed typo here too */
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Audio -->
+    <audio id="bgMusic" src="song.mp3" loop autoplay muted></audio>
+
+    <div class="glass-card">
+        <!-- Audio Mute/Unmute Toggle -->
+        <div class="audio-controls" id="muteBtn" title="Toggle Music">
+            <i class="fas fa-volume-up"></i>
+        </div>
+
+        <!-- Hero Image -->
+        <img src="Ramzan id.png" alt="Ramzan id" class="hero-img">
+
+        <!-- Greeting Text -->
+        <h1 class="greeting">✨ Ramzan Eid Mubarak! May this Eid bring joy, peace, and prosperity to all! ✨</h1>
+
+        <!-- Input Area -->
+        <div class="input-group">
+            <input type="text" id="userName" placeholder="Enter your beautiful name" autocomplete="off">
+        </div>
+
+        <!-- Generate Button -->
+        <button id="generateBtn" class="btn outline-btn">
+            <i class="fas fa-magic"></i> Generate Eid Wish
+        </button>
+
+        <!-- Custom Greeting Output Area -->
+        <div id="outputArea" class="output-area">
+            <p id="customWish"></p>
+            
+            <!-- WhatsApp Share Button -->
+            <button id="whatsappShareBtn" class="btn whatsapp-btn">
+                <i class="fab fa-whatsapp fa-lg"></i> Share on WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- ⬇️ ADSTERRA ADVERTISEMENT CONTAINER (BOTTOM & TOP-MOST LAYER) ⬇️ -->
+    <div class="ad-container-bottom">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '598465917288b68963512cae6bc49c46',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/598465917288b68963512cae6bc49c46/invoke.js"></script>
+    </div>
+
+    <!-- SCRIPT SECTION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const generateBtn = document.getElementById('generateBtn');
+            const userNameInput = document.getElementById('userName');
+            const outputArea = document.getElementById('outputArea');
+            const customWish = document.getElementById('customWish');
+            const whatsappShareBtn = document.getElementById('whatsappShareBtn');
+            
+            const bgMusic = document.getElementById('bgMusic');
+            const muteBtn = document.getElementById('muteBtn');
+
+            // 1. Agar koi dost share kiya hua link open kare, toh uska naam automatic show ho jaye
+            const urlParams = new URLSearchParams(window.location.search);
+            const nameFromUrl = urlParams.get('name');
+
+            if (nameFromUrl) {
+                userNameInput.value = nameFromUrl;
+                showWish(nameFromUrl);
+            }
+
+            // Background Music Logic
+            muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            bgMusic.muted = true;
+            let playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => console.log("Autoplay blocked."));
+            }
+
+            // Mute / Unmute Button Control
+            muteBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); 
+                if (bgMusic.muted) {
+                    bgMusic.muted = false;
+                    bgMusic.play(); 
+                    muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                } else {
+                    bgMusic.muted = true;
+                    muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+            });
+
+            // Name Generate and Show function
+            function showWish(name) {
+                customWish.innerHTML = `Eid Mubarak from <span class="highlight-name">${name}</span>! 🎉<br>Wishing you happiness and endless blessings!`;
+                
+                outputArea.classList.remove('fade-in'); 
+                void outputArea.offsetWidth; // trigger reflow
+                outputArea.classList.add('fade-in'); 
+                
+                // Jaise hi user click kare, music automatically play & unmute ho jaye
+                if (bgMusic.muted) {
+                    bgMusic.muted = false;
+                    bgMusic.play();
+                    muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            }
+
+            // Generate Button Click
+            generateBtn.addEventListener('click', () => {
+                let name = userNameInput.value.trim();
+                if(name === "") {
+                    name = "Someone special";
+                }
+
+                // URL update karna (Taaki copy/share karne par link me naam add ho jaye)
+                const newUrl = window.location.origin + window.location.pathname + "?name=" + encodeURIComponent(name);
+                window.history.pushState({path: newUrl}, '', newUrl);
+
+                showWish(name);
+            });
+
+            // WHATSAPP SHARE LOGIC
+            whatsappShareBtn.addEventListener('click', () => {
+                let name = userNameInput.value.trim() || "Someone special";
+                let shareableLink = window.location.href; // Yeh wahi link hoga jisme apka naam hai
+                
+                let message = `✨ *Ramzan Eid Mubarak!* ✨\n\nWishing you peace, happiness, and prosperity from *${name}*! 🎉🌙\n\nClick here to see my greeting for you:\n${shareableLink}`;
+                let whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
